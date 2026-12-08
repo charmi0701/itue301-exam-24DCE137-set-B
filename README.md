@@ -68,10 +68,10 @@ Run `npm run build` from `frontend` before and after temporarily loading DoctorP
 
 | Build | Main JS asset | DoctorPanel chunk |
 |---|---:|---|
-| Before lazy loading | 175,003 bytes | Not split |
-| After lazy loading | 175,620 bytes | 475 bytes |
+| Before lazy loading | 174,528 bytes | Not split |
+| After lazy loading | 175,188 bytes | 487 bytes |
 
-These are the raw sizes from `dist/assets` using the installed project dependencies. The DoctorPanel chunk is fetched only on its lazy route; because this practical's panel is only a placeholder, the lazy-loading runtime increases the main bundle by 617 bytes while moving 475 bytes into the separate chunk. Capture the build and Network evidence for the report on the exam machine.
+These are the raw sizes from `dist/assets` using the installed project dependencies. The DoctorPanel chunk is fetched only on its lazy route; because this practical's panel is only a placeholder, the lazy-loading runtime increases the main bundle by 660 bytes while moving 487 bytes into the separate chunk. Capture the build and Network evidence for the report on the exam machine.
 
 ## Cache timing evidence
 

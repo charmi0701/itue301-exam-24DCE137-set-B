@@ -51,8 +51,10 @@ async function main() {
   const restored = await call(`/doctors/${doctor._id}`, { method: 'PATCH', token: doctorToken });
   assert.equal(restored.status, 200, 'doctor availability can be restored; this also clears the cache');
 
-  const date = new Date(Date.now() + 35 * 86400000).toISOString().slice(0, 10);
-  const slotA = ['09:00', '09:30', '10:00', '10:30'][new Date().getDate() % 4];
+  // Use a randomized future date so repeated runs do not collide with earlier samples.
+  const daysAhead = 30 + Math.floor(Math.random() * 180);
+  const date = new Date(Date.now() + daysAhead * 86400000).toISOString().slice(0, 10);
+  const slotA = ['09:00', '09:30', '10:00', '10:30'][Math.floor(Math.random() * 4)];
   const slotB = ['09:00', '09:30', '10:00', '10:30'][(['09:00', '09:30', '10:00', '10:30'].indexOf(slotA) + 1) % 4];
   const booking = { doctorId: doctor._id, date, timeSlot: slotA, visitType: 'video', fee: 1 };
   const created = await call('/appointments', { method: 'POST', token: patientToken, body: booking });
